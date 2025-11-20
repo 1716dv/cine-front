@@ -70,12 +70,50 @@ contenedoresSlider.forEach(contenedor => {
     slider.scrollBy({ left: -250, behavior: 'smooth' });
   });
 });
+  
 
-// === SELECCIÓN DE ASIENTOS (FRONT SIMPLE) ===
-const asientos = document.querySelectorAll('.asiento:not(.ocupado)');
-
-asientos.forEach(asiento => {
-  asiento.addEventListener('click', () => {
-    asiento.classList.toggle('seleccionado');
+// ========== PÁGINA DE ASIENTOS ==========
+if (document.querySelector('.mapa-asientos')) {
+  
+  // Leer cantidad de entradas
+  let cantidadEntradas = parseInt(localStorage.getItem('cantidadEntradas'));
+  
+  // Si no hay valor guardado, usar 1 por defecto
+  if (!cantidadEntradas || cantidadEntradas === 0) {
+    cantidadEntradas = 1;
+    console.log('No se encontró cantidad guardada, usando 1');
+  } else {
+    console.log('Cantidad de entradas a seleccionar:', cantidadEntradas);
+  }
+  
+  // Array para contar los asientos seleccionados
+  let asientosSeleccionados = [];
+  
+  // Obtener todos los asientos disponibles
+  const asientos = document.querySelectorAll('.asiento:not(.ocupado)');
+  
+  console.log('Total de asientos disponibles:', asientos.length);
+  
+  asientos.forEach(asiento => {
+    asiento.addEventListener('click', function() {
+      
+      // Si el asiento ya está seleccionado, deseleccionarlo
+      if (this.classList.contains('seleccionado')) {
+        this.classList.remove('seleccionado');
+        const index = asientosSeleccionados.indexOf(this);
+        if (index > -1) {
+          asientosSeleccionados.splice(index, 1);
+        }
+        console.log('Asiento deseleccionado');
+      } 
+      // Si no está seleccionado y aún hay espacio
+      else if (asientosSeleccionados.length < cantidadEntradas) {
+        this.classList.add('seleccionado');
+        asientosSeleccionados.push(this);
+        console.log('Asiento seleccionado');
+      } 
+    });
   });
-});
+  }
+;
+

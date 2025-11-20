@@ -237,38 +237,50 @@ footer {
   font-size: 0.9em;
 }
 
-/* === SECCIÓN PRÓXIMOS ESTRENOS === */
+/* === SECCIÓN PRÓXIMOS ESTRENOS — AJUSTADA A BANNER === */
 .proximos-estrenos {
   background-color: #1b1b1b;
   color: #ffffff;
-  padding: 50px 20px;
-  text-align: center;
+  padding: 50px 0;
 }
 
 .proximos-estrenos h2 {
   margin-bottom: 25px;
   font-size: 1.8rem;
   color: #FF6E58;
+  text-align: left;
+  max-width: 1200px;
+  margin: 0 auto 25px;
 }
 
+/* Contenedor centrado igual que banner y cartelera */
 .contenedor-slider {
   position: relative;
-  max-width: 1200px;
+  max-width: 1200px;      /* mismo ancho que el slider y la cartelera */
   margin: auto;
+  padding: 0 40px;
   overflow: hidden;
 }
 
+/* Carrusel horizontal */
 .slider-horizontal {
   display: flex;
   gap: 20px;
   overflow-x: auto;
   scroll-behavior: smooth;
+  scrollbar-width: none;      /* oculta barra en Firefox */
 }
 
+.slider-horizontal::-webkit-scrollbar {
+  display: none;              /* oculta barra en Chrome, Edge, Safari */
+}
+
+/* PELÍCULA EN ESTRENOS */
 .proximos-estrenos .pelicula {
   background-color: #242424;
   border-radius: 10px;
-  min-width: 200px;
+  min-width: 220px;           /* tamaño tipo póster */
+  max-width: 220px;
   flex-shrink: 0;
   text-align: center;
   transition: transform 0.3s ease;
@@ -281,6 +293,8 @@ footer {
 
 .proximos-estrenos .pelicula img {
   width: 100%;
+  height: 300px;              /* alto fijo tipo póster */
+  object-fit: cover;
   border-radius: 10px 10px 0 0;
 }
 
@@ -289,6 +303,7 @@ footer {
   font-weight: 600;
 }
 
+/* Etiqueta PREVENTA */
 .etiqueta {
   position: absolute;
   background-color: #FF6E58;
@@ -319,19 +334,14 @@ footer {
   background-color: rgba(255,255,255,0.2);
 }
 
-.anterior { left: 10px; }
-.siguiente { right: 10px; }
-
-/* Ocultar las barras de desplazamiento del slider */
-.slider-horizontal {
-  overflow-x: scroll;          /* mantiene el desplazamiento horizontal */
-  overflow-y: hidden;          /* evita barras verticales */
-  scrollbar-width: none;       /* oculta en Firefox */
+.anterior {
+  left: 0;
 }
 
-.slider-horizontal::-webkit-scrollbar {
-  display: none;               /* oculta en Chrome, Edge y Safari */
+.siguiente {
+  right: 0;
 }
+
 /* === FOOTER === */
 .pie-pagina {
   background-color: #0f0f0f;
@@ -836,4 +846,85 @@ footer {
 
 #tarjeta, #nombre-titular, #vencimiento, #cvv {
   letter-spacing: 2px;
+}
+/* ======================================
+   FIX ESTABLE PARA BOTONES DE DISPONIBILIDAD
+   ====================================== */
+
+/* SALAS / FORMATO / IDIOMA */
+.disponibilidad .grupo button {
+  background: #2a2a2a;
+  color: #fff;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin: 4px 5px;
+  transition: 0.3s ease;
+  font-size: 0.9rem;
+}
+
+.disponibilidad .grupo button:hover {
+  background: #FF6E58;
+  transform: scale(1.05);
+}
+
+.disponibilidad .grupo button.todos {
+  background: #333;
+  color: #ccc;
+}
+
+.disponibilidad .grupo button.todos:hover {
+  background: #555;
+  color: #fff;
+}
+
+/* DÍAS */
+.disponibilidad .dias button {
+  background: #2a2a2a;
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s ease;
+  margin: 3px;
+}
+
+.disponibilidad .dias button.activo {
+  background: #FF6E58;
+  color: #fff;
+}
+
+.disponibilidad .dias button:hover {
+  background: #FF6E58;
+}
+
+/* CINES */
+.disponibilidad .cines .cine {
+  background: #202020;
+  color: #fff;
+  border: none;
+  padding: 12px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: left;
+  transition: 0.3s;
+  width: 100%;   /* Para que cada cine ocupe toda la columna */
+}
+
+.disponibilidad .cines .cine:hover {
+  background: #FF6E58;
+  color: #fff;
+}
+
+/* Grid correcto para cines */
+.disponibilidad .cines {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px;
+}
+button.activo {
+  background: #FF6E58 !important;
+  color: #fff !important;
 }

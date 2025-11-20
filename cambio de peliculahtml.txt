@@ -7,7 +7,8 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- NAVBAR (copiá la misma que ya tenés) -->
+
+  <!-- NAVBAR -->
   <header class="navbar">
     <div class="contenedor">
       <div class="nav-izquierda">
@@ -40,65 +41,22 @@
   <!-- CONTENIDO DETALLE -->
   <main class="detalle-pelicula">
     <div class="detalle-contenedor">
+
+      <!-- COLUMNA IZQUIERDA -->
       <div class="detalle-imagen">
         <img src="img-de-ejemploazul.jpg" alt="Título de ejemplo">
       </div>
 
-<!-- DISPONIBILIDAD DE CINES -->
-<section class="disponibilidad">
-  <h2>Elegir película por:</h2>
-
-  <div class="filtros">
-    <div class="grupo">
-      <span class="titulo">Salas:</span>
-      <button>Classic</button>
-      <button>GC</button>
-      <button>4D</button>
-      <button>MS</button>
-      <button class="todos">Todos</button>
-    </div>
-
-    <div class="grupo">
-      <span class="titulo">Formato:</span>
-      <button>2D</button>
-      <button>3D</button>
-      <button class="todos">Todos</button>
-    </div>
-
-    <div class="grupo">
-      <span class="titulo">Idioma:</span>
-      <button>Subtitulado</button>
-      <button>Español</button>
-      <button class="todos">Todos</button>
-    </div>
-  </div>
-
-  <div class="dias">
-    <button class="activo">Hoy</button>
-    <button>Mañana</button>
-    <button>Viernes</button>
-    <button>Sábado</button>
-    <button>Domingo</button>
-    <button>Lunes</button>
-    <button>Martes</button>
-  </div>
-
-  <div class="cines">
-    <button class="cine">Cinépolis Recoleta</button>
-    <button class="cine">Cinépolis Pilar</button>
-    <button class="cine">Cinépolis Rosario</button>
-    <button class="cine">Cinépolis Mendoza</button>
-    <button class="cine">Cinépolis Neuquén</button>
-  </div>
-</section>
-
+      <!-- COLUMNA DERECHA -->
       <div class="detalle-info">
         <h1>Chainsaw Man: La Película</h1>
+
         <p class="detalle-datos">
           <strong>Género:</strong> Acción / Fantasía · 
           <strong>Duración:</strong> 120 min · 
           <strong>Clasificación:</strong> +16
         </p>
+
         <p class="detalle-sinopsis">
           Denji, un joven cazador de demonios, se fusiona con su demonio motosierra Pochita
           y se convierte en Chainsaw Man, enfrentando amenazas cada vez más peligrosas
@@ -107,47 +65,48 @@
 
         <div class="detalle-botones">
           <a href="index.html" class="btn-volver">← Volver a la cartelera</a>
-          
-         <a href="tickets.html" <button class="btn-comprar">Comprar entradas</button> </a>
+          <a href="tickets.html" class="btn-comprar">Comprar entradas</a>
         </div>
-        <!-- === VIDEO DEL TRAILER === -->
-<div class="detalle-video">
-  <h2>Tráiler oficial</h2>
-  <div class="video-contenedor">
-    <iframe
-      src="https://youtu.be/wt6RJMJPank"
-      title="Tráiler oficial"
-      frameborder="0"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-      allowfullscreen>
-    </iframe>
-  </div>
-</div>
+
+        <!-- TRAILER -->
+        <div class="detalle-video">
+          <h2>Tráiler oficial</h2>
+          <div class="video-contenedor">
+            <iframe
+              src="https://www.youtube.com/embed/wt6RJMJPank"
+              title="Tráiler oficial"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+
       </div>
     </div>
   </main>
 
   <!-- DATOS TÉCNICOS -->
-<section class="datos-tecnicos">
-  <h2>Datos técnicos</h2>
-  <ul>
-    <li><strong>Director:</strong> Tatsuki Fujimoto</li>
-    <li><strong>Guion:</strong> Hiroshi Seko</li>
-    <li><strong>País:</strong> Japón</li>
-    <li><strong>Duración:</strong> 120 minutos</li>
-    <li><strong>Género:</strong> Acción / Fantasía</li>
-    <li><strong>Idioma original:</strong> Japonés</li>
-  </ul>
-</section>
+  <section class="datos-tecnicos">
+    <h2>Datos técnicos</h2>
+    <ul>
+      <li><strong>Director:</strong> Tatsuki Fujimoto</li>
+      <li><strong>Guion:</strong> Hiroshi Seko</li>
+      <li><strong>País:</strong> Japón</li>
+      <li><strong>Duración:</strong> 120 minutos</li>
+      <li><strong>Género:</strong> Acción / Fantasía</li>
+      <li><strong>Idioma original:</strong> Japonés</li>
+    </ul>
+  </section>
 
-
-  <!-- FOOTER (el nuevo que hicimos) -->
+  <!-- FOOTER -->
   <footer class="pie-pagina">
     <div class="contenedor-footer">
       <div class="columna">
         <h3>Cinefilos</h3>
         <p>Tu espacio para descubrir los últimos estrenos, clásicos y próximos lanzamientos.</p>
       </div>
+
       <div class="columna">
         <h3>Enlaces rápidos</h3>
         <ul>
@@ -156,17 +115,18 @@
           <li><a href="ayuda.html">Ayuda</a></li>
         </ul>
       </div>
+
       <div class="columna">
         <h3>Contacto</h3>
         <p>📍 Buenos Aires, Argentina</p>
         <p>📧 contacto@cinefilos.com</p>
       </div>
     </div>
+
     <div class="copy">
       <p>&copy; 2025 Cinefilos — Todos los derechos reservados.</p>
     </div>
   </footer>
 
-  
 </body>
 </html>
